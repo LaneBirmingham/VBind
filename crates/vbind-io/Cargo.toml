@@ -14,7 +14,7 @@ libloading = "0.9"
 serde = { version = "1", features = ["derive"] }
 
 [dependencies.windows]
-version = "0.62"
+version = "0.101"
 features = [
   "Win32_Foundation",
   "Win32_Devices_HumanInterfaceDevice",

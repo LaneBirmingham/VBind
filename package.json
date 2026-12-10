@@ -13,6 +13,6 @@
     "dev": "npm run ui && npm run cli && npm run stage && cargo run -p vbind-app"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "2.12.4"
+    "@tauri-apps/cli": "2.13.0"
   }
 }
