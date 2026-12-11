@@ -15,7 +15,7 @@ path = "src/main.rs"
 vbind-core.workspace = true
 vbind-service.workspace = true
 clap = { version = "4", features = ["derive", "wrap_help"] }
-ureq = { version = "3", features = ["json"] }
+ureq = { version = "3", default-features = false, features = ["json"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 windows = { version = "0.101", features = ["Win32_Foundation", "Win32_Security", "Win32_System_Threading"] }

@@ -99,7 +99,7 @@ function DeviceCard({ d, layout, g, role }: { d: Device; layout?: Layout; g?: Gr
 
       {d.axes.length > 0 && (
         <div>
-          <div class="section-title" style={{ marginBottom: 6 }}>
+          <div class="section-title" style={{ marginBottom: "6px" }}>
             Axes
           </div>
           <div class="axes">
@@ -120,9 +120,9 @@ function DeviceCard({ d, layout, g, role }: { d: Device; layout?: Layout; g?: Gr
       )}
 
       {d.hats > 0 && (
-        <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
           {Array.from({ length: d.hats }, (_, i) => (
-            <span class="small" style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <span class="small" style={{ display: "flex", gap: "8px", alignItems: "center" }}>
               <Lamp on={s?.hats[i] != null} />
               {label(`hat${i + 1}`, `Hat ${i + 1}`)}: <span class="mono">{hatName(s?.hats[i])}</span>
             </span>
@@ -132,7 +132,7 @@ function DeviceCard({ d, layout, g, role }: { d: Device; layout?: Layout; g?: Gr
 
       {d.buttons > 0 && (
         <div>
-          <div class="section-title" style={{ marginBottom: 6 }}>
+          <div class="section-title" style={{ marginBottom: "6px" }}>
             Buttons
           </div>
           <div class="buttons-grid">
@@ -147,7 +147,7 @@ function DeviceCard({ d, layout, g, role }: { d: Device; layout?: Layout; g?: Gr
 
       {doesList.length > 0 && (
         <div>
-          <div class="section-title" style={{ marginBottom: 6 }}>
+          <div class="section-title" style={{ marginBottom: "6px" }}>
             What it does
           </div>
           <div class="does">

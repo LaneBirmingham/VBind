@@ -159,7 +159,7 @@ function IntegrationCard({ i }: { i: IntegrationSummary }) {
 
       {i.driving && (
         <div>
-          <div class="section-title" style={{ marginBottom: 6 }}>
+          <div class="section-title" style={{ marginBottom: "6px" }}>
             Sending to the game
           </div>
           {[...groups.entries()].map(([group, cs]) => (

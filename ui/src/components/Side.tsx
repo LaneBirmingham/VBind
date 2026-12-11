@@ -151,7 +151,7 @@ function ExprField({ profile, value, onInput, digital }: { profile: string; valu
     <div class="field">
       <label>Expression</label>
       <textarea class="text" rows={3} value={value} spellcheck={false} onInput={(e) => onInput((e.target as HTMLTextAreaElement).value)} />
-      <div class="small" style={{ marginTop: 6, display: "flex", gap: 10, alignItems: "center" }}>
+      <div class="small" style={{ marginTop: "6px", display: "flex", gap: "10px", alignItems: "center" }}>
         {res.error ? (
           <span class="err-text">{res.error}</span>
         ) : res.value !== undefined ? (
@@ -224,7 +224,7 @@ function OutputEditor({ profile, g, outName, existing }: { profile: string; g: G
           {existing ? `${shortName(existing.control, existing.label)}${existing.action ? ` - ${existing.action}` : ""}` : "New mapping"}
         </h3>
         {existing && values && (
-          <div style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 8 }}>
+          <div style={{ display: "flex", gap: "10px", alignItems: "center", marginTop: "8px" }}>
             {digital ? <Lamp on={(values[key] ?? 0) >= 0.5} /> : <Meter value={values[key] ?? 0} centered={kind === "axis"} tone="var(--accent)" />}
             <span class="mono small">{fmt(values[key])}</span>
           </div>
@@ -242,7 +242,7 @@ function OutputEditor({ profile, g, outName, existing }: { profile: string; g: G
       )}
       <div class="small muted">{KIND_HELP[kind]}</div>
       <ExprField profile={profile} value={expr} onInput={setExpr} digital={digital} />
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
         <button class="btn" onClick={capture}>
           Press a control to fill this in
         </button>
@@ -252,7 +252,7 @@ function OutputEditor({ profile, g, outName, existing }: { profile: string; g: G
         <input class="text" value={label} placeholder="Boost, Fire, Brake..." onInput={(e) => setLabel((e.target as HTMLInputElement).value)} />
       </div>
       {existing && <Sources g={g} refs={outputInputs(g, existing)} vars={existing.vars} />}
-      <div style={{ display: "flex", gap: 8 }}>
+      <div style={{ display: "flex", gap: "8px" }}>
         <button class="btn primary" disabled={busy || !expr.trim() || !control} onClick={save}>
           {existing ? "Save" : "Add mapping"}
         </button>
@@ -352,7 +352,7 @@ function InputDetail({ g, sel }: { g: Graph; sel: string }) {
           {role}.{control}
         </code>
         <span class="k">Live</span>
-        <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           {c?.digital ? <Lamp on={Math.abs(v) >= 0.5} /> : <Meter value={v} centered tone={TONES[tone]} />}
           <span class="mono small">{fmt(v)}</span>
         </span>
@@ -365,7 +365,7 @@ function InputDetail({ g, sel }: { g: Graph; sel: string }) {
 
 function MapTo({ g, expr }: { g: Graph; expr: string }) {
   return (
-    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+    <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
       {g.outputs.map((o) => (
         <button
           class="btn"
@@ -409,7 +409,7 @@ function VarEditor({ profile, g, name }: { profile: string; g: Graph; name: stri
         <div class="section-title">Mixer</div>
         <h3 style={{ margin: "4px 0 0", font: "600 18px var(--font-display)" }}>{v.label ?? v.name}</h3>
         {value !== undefined && (
-          <div style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 8 }}>
+          <div style={{ display: "flex", gap: "10px", alignItems: "center", marginTop: "8px" }}>
             <Meter value={value} centered tone="var(--accent)" />
             <span class="mono small">{fmt(value)}</span>
           </div>
@@ -426,7 +426,7 @@ function VarEditor({ profile, g, name }: { profile: string; g: Graph; name: stri
       </div>
       <Sources g={g} refs={deps} vars={v.vars} />
       <UsedBy g={g} outs={outs} vars={vars} />
-      <div style={{ display: "flex", gap: 8 }}>
+      <div style={{ display: "flex", gap: "8px" }}>
         <button class="btn primary" disabled={busy || !expr.trim()} onClick={save}>
           Save
         </button>
@@ -449,7 +449,7 @@ function AgentPanel() {
   const agent = status.value?.agent;
   return (
     <>
-      <div class="card" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <div class="card" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
         <span class={`dot ${agent && agent.seconds_ago < 120 ? "ok" : ""}`} />
         <div style={{ flex: 1, minWidth: 0 }}>
           {agent ? (
@@ -530,7 +530,7 @@ function Question({ card }: { card: Extract<Card, { type: "question" }> }) {
     <div class="card" style={{ borderColor: card.answer === undefined ? "var(--accent-fill)" : undefined }}>
       <Markdown text={card.question} />
       {card.answer !== undefined ? (
-        <div class="small muted" style={{ marginTop: 6 }}>
+        <div class="small muted" style={{ marginTop: "6px" }}>
           You answered: <b style={{ color: "var(--ink)" }}>{card.answer}</b>
         </div>
       ) : (
@@ -546,7 +546,7 @@ function Question({ card }: { card: Extract<Card, { type: "question" }> }) {
           )}
           {card.allow_text && (
             <form
-              style={{ display: "flex", gap: 6, marginTop: 8 }}
+              style={{ display: "flex", gap: "6px", marginTop: "8px" }}
               onSubmit={(e) => {
                 e.preventDefault();
                 if (text.trim()) answer(text.trim());

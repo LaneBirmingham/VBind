@@ -8,7 +8,7 @@ can follow them end to end on the user's PC.
 - Windows 10 or 11, x64.
 - [Rust](https://rustup.rs) 1.90+ with the MSVC toolchain
   (`stable-x86_64-pc-windows-msvc`) and the Visual Studio C++ build tools.
-- [Node.js](https://nodejs.org) 20+.
+- [Node.js](https://nodejs.org) 20.19+ or 22.12+.
 
 ## Build the installer
 
