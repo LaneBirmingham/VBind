@@ -297,7 +297,7 @@ export function Trainer({ onClose }: { onClose: () => void }) {
                 })}
               </div>
             )}
-            <div style={{ display: "flex", gap: 8, justifyContent: "center" }}>
+            <div style={{ display: "flex", gap: "8px", justifyContent: "center" }}>
               <button class="btn primary" onClick={() => start()}>
                 Again
               </button>

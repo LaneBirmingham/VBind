@@ -108,7 +108,7 @@ function ProfileCard({ p, onEdit }: { p: ProfileSummary; onEdit: () => void }) {
   return (
     <div class={`pcard${isActive ? " active" : ""}`}>
       <div style={{ minWidth: 0 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           <span class="name">{p.name ?? p.id}</span>
           {isActive && (
             <span class="chip">
@@ -118,14 +118,14 @@ function ProfileCard({ p, onEdit }: { p: ProfileSummary; onEdit: () => void }) {
           {p.game && <span class="chip">{p.game}</span>}
           {!p.valid && <span class="chip err-text">Has errors</span>}
         </div>
-        {p.description && <div class="muted small" style={{ marginTop: 4 }}>{p.description}</div>}
-        <div class="small muted mono" style={{ marginTop: 4 }}>
+        {p.description && <div class="muted small" style={{ marginTop: "4px" }}>{p.description}</div>}
+        <div class="small muted mono" style={{ marginTop: "4px" }}>
           {p.id}
           {p.outputs?.length ? ` - outputs: ${p.outputs.map((o) => (o === "xbox360" ? "Xbox 360" : "vJoy")).join(", ")}` : ""}
         </div>
-        {p.pending && <div class="small warn-text" style={{ marginTop: 4 }}>{p.pending}</div>}
+        {p.pending && <div class="small warn-text" style={{ marginTop: "4px" }}>{p.pending}</div>}
         {!p.valid && (
-          <ul class="small err-text" style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+          <ul class="small err-text" style={{ margin: "6px 0 0", paddingLeft: "18px" }}>
             {p.errors.map((e: any) => (
               <li>{typeof e === "string" ? e : `${e.path}: ${e.message}`}</li>
             ))}
@@ -171,7 +171,7 @@ function ProfileCard({ p, onEdit }: { p: ProfileSummary; onEdit: () => void }) {
       </div>
       {p.roles && p.roles.length > 0 && (
         <div class="roles">
-          <div class="section-title" style={{ marginTop: 6 }}>
+          <div class="section-title" style={{ marginTop: "6px" }}>
             Devices on this PC
           </div>
           {p.roles.map((r) => (
@@ -234,7 +234,7 @@ function RoleRow({ profile, r, label }: { profile: string; r: RoleResolution; la
           </option>
         ))}
       </select>
-      <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
+      <span style={{ display: "flex", gap: "8px", alignItems: "center" }}>
         <span class={`small ${cls}`} title={r.note}>
           {STATUS_TEXT[r.status]}
         </span>
@@ -308,7 +308,7 @@ function JsonEditor({ id, onClose }: { id: string; onClose: () => void }) {
     >
       <textarea class="text" rows={26} spellcheck={false} value={text ?? "Loading..."} onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
       {problems && problems.length > 0 && (
-        <ul class="small err-text" style={{ margin: 0, paddingLeft: 18 }}>
+        <ul class="small err-text" style={{ margin: 0, paddingLeft: "18px" }}>
           {problems.map((p) => (
             <li>{p}</li>
           ))}

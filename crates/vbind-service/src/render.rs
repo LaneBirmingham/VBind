@@ -5,7 +5,7 @@
 use crate::photos::PhotoInfo;
 use base64::Engine as _;
 use std::fmt::Write;
-use std::sync::{Arc, OnceLock};
+use std::sync::LazyLock;
 use vbind_core::drawing::{PartStyle, View};
 use vbind_core::layout::DeviceLayout;
 
@@ -197,22 +197,25 @@ pub fn view_svg(layout: &DeviceLayout, view: &View, photo: Option<(&PhotoInfo, &
     o
 }
 
-fn fontdb() -> Arc<resvg::usvg::fontdb::Database> {
-    static DB: OnceLock<Arc<resvg::usvg::fontdb::Database>> = OnceLock::new();
-    DB.get_or_init(|| {
-        let mut db = resvg::usvg::fontdb::Database::new();
-        db.load_system_fonts();
-        db.set_sans_serif_family("Segoe UI");
-        db.set_monospace_family("Consolas");
-        Arc::new(db)
-    })
-    .clone()
+/// System fonts, loaded once the first time a view draws text.
+fn fonts() -> &'static resvg::usvg::FontdbResolver {
+    static FONTS: LazyLock<resvg::usvg::FontdbResolver> = LazyLock::new(|| {
+        resvg::usvg::FontdbResolver::new(|| {
+            let mut db = resvg::usvg::fontdb::Database::new();
+            db.load_system_fonts();
+            db.set_sans_serif_family("Segoe UI");
+            db.set_monospace_family("Consolas");
+            db
+        })
+    });
+    &FONTS
 }
 
 /// Rasterise SVG source to PNG bytes.
 pub fn png(svg: &str) -> Result<Vec<u8>, String> {
-    let opt = resvg::usvg::Options { fontdb: fontdb(), font_family: "Segoe UI".into(), ..Default::default() };
-    let tree = resvg::usvg::Tree::from_str(svg, &opt).map_err(|e| format!("could not draw the view: {e}"))?;
+    let opt = resvg::usvg::Options { font_family: "Segoe UI".into(), ..Default::default() };
+    let resolvers = resvg::usvg::Resolvers { font: fonts(), ..Default::default() };
+    let tree = resvg::usvg::Tree::from_str(svg, &opt, &resolvers).map_err(|e| format!("could not draw the view: {e}"))?;
     let size = tree.size().to_int_size();
     let mut pixmap = resvg::tiny_skia::Pixmap::new(size.width(), size.height()).ok_or("the view is too big to draw")?;
     resvg::render(&tree, resvg::tiny_skia::Transform::identity(), &mut pixmap.as_mut());
